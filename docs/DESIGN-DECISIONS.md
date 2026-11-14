@@ -1,0 +1,7 @@
+# Design decisions
+
+## 1. Skills that create firm rules save them as an artifact (Matt, Nov 13)
+
+Each skill that creates rules for a firm (renaming, filing, clearing old fields) must also save those rules as an artifact, in the same way the `filevine-firm-model` skill saves the "Filevine Models" page, so the firm's rules are kept, shared with the team, and improved with use. This is the pattern for the plugin going forward.
+
+Status: decided by Matt. Shared storage pattern not yet drafted.
