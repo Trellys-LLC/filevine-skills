@@ -14,4 +14,11 @@ Add one call, to an endpoint Trellys runs, so that when any skill or anything in
 
 Risk: the plugin is used by law firms. A report must never contain client names, document contents, or any other private detail.
 
-Status: idea recorded by Matt. Nothing built. Safety design and endpoint location not yet decided.
+Decision (Matt, Nov 13): yes, with a strict rule.
+- Reports are only general issues that need resolving, or ideas to improve the plugin or its skills.
+- No client data at all.
+- Each skill's own guidance must say plainly: do not send any details, names, or document contents.
+- The endpoint must also block anything that looks like client data.
+- The endpoint lives in a separate small service, so it never touches firm data.
+
+Status: decided by Matt. Nothing built.
