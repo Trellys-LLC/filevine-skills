@@ -31,3 +31,8 @@ Checked 2026-11-06 against two firms, one small and one large. Form and collecti
 - Folders (`get_fv_app_Folders_list`): flat list with `folderId`, `parentId`, `projectId`, `name`, `isArchived`, `isProtected`. The top folder of a case can be named after the client, so folder names are personal data too.
 
 Not yet seen: deadline rows (every list was empty), document contents, and any other tool not named above.
+
+## Writing (learned from a server that wrote to the API)
+- Creating a task: `Subject`, `Body`, `AssigneeId`, `TargetDate`. There is no priority field, and without a due date Filevine sets it to today. A task can be assigned by org role.
+- Replying to a note: POST `/notes/{id}/comments` with camelCase `{"body": "..."}`. The published docs differ from the live API.
+- Uploading a document is not one call. Do not retry creating a task or committing a document automatically: a retry makes a duplicate.

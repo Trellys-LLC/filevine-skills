@@ -18,12 +18,13 @@ Filevine's guide: https://support.filevine.com/hc/en-us/articles/56321309703707-
 
 ## Org ID
 
-Almost every tool needs `header_x_fv_orgid`. Call `post_fv_app_utils_GetUserOrgsWithToken` (no parameters) and read `content.orgs[]`. If there is more than one org, ask which.
+Almost every tool needs `header_x_fv_orgid`. Call `post_fv_app_utils_GetUserOrgsWithToken` (no parameters) and read `content.orgs[]`. The list can include deleted orgs (named `DELETED_...`) in no set order. Never take the first one: pick a live org by ID, and if more than one is live, ask which.
 
 ## What it cannot do
 
 - Timekeeping, billing, payments, the Client Portal and some document functions are not covered. Do not plan a query for unbilled time, invoices or trust balances. Point to Report Builder exports, or DataBridge if the firm has it. Never estimate.
 - Settlements, liens and medical specials exist only if the firm keeps them in its own fields. Reading them costs one call per case. Say so before starting.
+- Filevine's own AI, LOIS, is a separate paid product. Semantic search, uploading documents, aggregate reports and Filevine's own saved skills and workflows are LOIS, not this connector. Skills saved in LOIS run only in LOIS, not in Claude. The LOIS Claude connector is read-only and needs a LOIS account.
 - It does cover reading and writing most other records, finding, moving, renaming and locking documents, and reading deadlines.
 
 ## Habits
