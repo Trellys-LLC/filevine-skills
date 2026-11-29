@@ -22,3 +22,9 @@ To settle in Design:
 - A side-by-side list of the engine's rename, move and tag rules and the skill's, with every difference marked "skill lacks" or "engine lacks".
 - The "engine lacks" half (the rules artifact, the approval table, grouped rows by kind) belongs to the engine's owner; report it to them, do not build it here.
 Engine facts read from origin/main: Files.Rename (name only, plan mode, protected-folder gate, one namer from analysis), Files.Move (own action, never renames to dodge a collision), FolderAgent (folders only, per-change undo).
+
+## Item 8: folders are a second skill (Matt, Nov 29)
+
+Matt: "One is standardize folders and the other one is like clean up files or something."
+
+Default taken (undo by saying so): two skills. `filevine-organize-files` (rename, move files, tags; being built now) and a new `filevine-standardize-folders` (the engine's folder agent as a skill), built after filing emails, as its own Grimoire piece. The files skill tells the person to standardize the folders first.
