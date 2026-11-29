@@ -23,7 +23,7 @@ Draft for Matt to confirm. The skill is `filevine-organize-files`. In one senten
 - **S7, name collision.** Filevine changes a name that already exists in the folder. Claude reports the name Filevine actually used, and the undo list holds the old name. (Steps 5, 6)
 - **S8, undo.** The next day the paralegal says the move was wrong. Claude reads the undo list and puts the file back with its old name, folder and all of its old tags. (Step 7)
 - **S9, nowhere to keep the list.** The person cannot save the undo list anywhere. Claude gives it as text and says it will be lost with the chat unless they save it. (Step 6)
-- **S10, Trellys firm.** The firm has the Trellys product, which already reads and names files. Claude says so and asks whether to use that instead. (Step 2)
+- **S10, Trellys firm (question, see list below).** The firm also has the Trellys product, which already reads and names files. What the skill does then is Matt's to say. (Step 2)
 - **S11, cannot read the case.** The person asks for a case they have no access to. Claude says it cannot read it and changes nothing. (Step 2, refusal)
 - **S12, a change fails.** One of five renames is refused by Filevine. Claude reports which file and why, does not try again blindly, and the undo list holds only the four that changed. (Step 5, refusal)
 - **S13, no to the table.** The person says no to the whole table. Nothing changes, and Claude says so. (Step 4, refusal)
@@ -39,3 +39,7 @@ Every step and every refusal now has a scenario.
 - With no saved rules, Claude helps write them first.
 - Any firm member with Filevine access can approve a table.
 - How many files go in one go (belongs to the Design step).
+- What the skill does for a firm that also has the Trellys product (S10). Matt asked for the same abilities both ways; he has not said whether the skill should hand over, work alongside, or just do the work.
+- On undo, if someone has renamed the file since, Claude asks before putting the old name back (S14).
+- If the person cannot save the undo list anywhere, Claude gives it as text with a warning (S9).
+- The person may strike single lines from the table (S6); Matt said approval, not line by line.
