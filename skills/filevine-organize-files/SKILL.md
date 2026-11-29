@@ -26,7 +26,11 @@ All three go through `patch_fv_app_Documents`. Send only the fields you mean to 
 
 - Read first. List files for one case with `get_fv_app_Documents` (`projectId`, `requestedFields`). Org-wide listing needs Org Admin; ask for a case.
 - Propose before doing: for one case, show a table of file, change (name, folder, tags: before and after) and the rule that applied. Wait for a yes, or for the person to strike lines. Do a case at a time, in small batches, and re-read each answer.
-- Where no rule fits a file, leave it and list it as "no rule", never guess.
+- Where no rule fits a file, leave it and list it as "no rule" with the reason, never guess.
+- Leave these alone and list them as "left alone" with the reason: files in a protected or archived folder; any case the firm has put on a litigation hold; files that are produced, served, Bates-numbered, or named on an exhibit or deposition list; and any name that matches an exhibit number or Bates range. Only a named person at the firm can say to include one, and the table must show that.
+- The table gives the reason for each change (which rule applied). A table too long to read is a reason to split the batch, not to ask for one click.
+- Check, before moving a file out of a folder, that the move does not take it out of a hold or retention folder, and say so if unsure.
+- Name, folder and tag changes never change what is inside a file. Say that the old values are in the undo list, and save the undo list where it outlives the chat (an artifact or a file the person keeps), with the date and who approved.
 - Say what changed and what was skipped. Keep an undo list for the person with, per file, the old name, old folder and old tags exactly as read. To undo, patch those back (all of the old tags, as a full list).
 - Claude cannot change what is inside a file. It can read, rename, move, copy, tag and lock.
 - If a call fails, do not retry it blindly: re-read the file first to see what state it is in.
