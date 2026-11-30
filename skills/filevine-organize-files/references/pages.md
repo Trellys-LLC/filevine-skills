@@ -19,7 +19,7 @@ Documents:
 | `folders/folders_<orgId>` | `{status, folders: [{name, parent, appliesWhen}], notes: []}` |
 | `gaps/list` | `{items: []}` |
 
-On the page, `notes` are called **Exceptions**. They are reasons people gave for unticking a line, so it is not suggested again. Editors can edit a rule and add exceptions on the page.
+On the page, `notes` are called **Exceptions**. They are reasons people gave for unticking a line, so it is not suggested again. Admins can edit a rule and add exceptions on the page.
 
 ## tidy-up-review.html: one per firm, rows replaced each run
 
@@ -29,7 +29,7 @@ Capabilities to declare after publishing:
 {"db": {"rules": [{"path": "log", "read": "view", "write": "admin"}, {"path": "run", "read": "view", "write": "admin"}]}, "user": {}}
 ```
 
-Contributors can tick lines and write reasons. Only editors and Claude write `run` and `log`.
+Anyone the page is shared with can tick lines and write reasons. Only admins and Claude write `run` and `log`.
 
 | Path | Shape |
 |---|---|
@@ -43,4 +43,3 @@ On "go", Claude reads `lines`, changes only the ticked ones, and writes `after` 
 
 Notes:
 - Writes need `ifVersion` for documents that already exist. Read first.
-- Pages that use the database get no automatic thumbnail.
