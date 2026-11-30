@@ -4,7 +4,8 @@ Free, open skills for working with [Filevine](https://www.filevine.com) from Cla
 
 ## Install (about a minute)
 
-1. **Download [filevine-plugin.zip](https://github.com/Trellys-LLC/filevine-skills/raw/main/filevine-plugin.zip).** Do not unzip it.
+1. **Easiest:** in Claude, open **Customize > Plugins**, choose **Add > Add marketplace**, and paste `Trellys-LLC/filevine-skills`. Then install the Filevine plugin and skip to step 3.
+   **Or use the zip:** **Download [filevine-plugin.zip](https://github.com/Trellys-LLC/filevine-skills/raw/main/filevine-plugin.zip).** Do not unzip it.
 2. In Claude, open **Customize > Plugins**, choose **Add > Upload plugin**, and upload that zip.
 3. **Connect Filevine:** Customize > Connectors > Filevine > sign in.
 
