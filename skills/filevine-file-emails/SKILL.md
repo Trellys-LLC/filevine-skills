@@ -12,7 +12,7 @@ An email already saved in Filevine is a file like any other. Filing it is the sa
 
 ## What is different
 
-- **Find them** among a case's files by extension (`.eml`, `.msg`) and by names that look like subjects, in the case's root folder or a catch-all folder. Use `get_fv_app_Documents` with `requestedFields`.
+- **Find them** among a case's files by extension (`.eml`, `.msg`) and by names that look like subjects, in the case's root folder or a catch-all folder. Skip protected or archived folders and emails already in the right folder; the same protected-file limits as `filevine-organize-files` apply. Use `get_fv_app_Documents` with `requestedFields`.
 - **Do not send, draft or fetch email.** The connector cannot send email, and this skill does not pull new mail into Filevine. Check the live tool list before saying what is possible; if Filevine has an email tool, use only what it lists.
 - **Do not read inside emails** until the connector's content call has been checked. Classify from the name, extension, folder and tags. If that is not enough to place an email, list it "needs check" and leave it.
 - **Rules:** the firm's naming map (`Filevine Organize Rules`) should have a kind for emails: name pieces (for example date, who, subject), the folder (usually "Correspondence"), and tags. If it has none, build one with the person first from three or four emails they consider filed well.
