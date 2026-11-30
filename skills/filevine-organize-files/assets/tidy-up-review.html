@@ -50,10 +50,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=null,run=null,lines=[],log=[],canWrite=true;
 const status=t=>{$('#status').textContent=t;$('#status').hidden=!t};
-const KIND={move:'Move',rename:'Rename',clash:'Held: name clash',check:"Held: needs an approver's yes"};
+const KIND={move:'Move',rename:'Rename',clash:'Held: name clash',check:"Held: needs an approver's yes",protected:"Protected: approver must say yes in chat"};
 const chg=(a,b)=>b&&b!==a?`<s>${esc(a)}</s><br>${esc(b)}`:esc(a);
 function line(l){
-  const held=l.kind==='clash'||l.kind==='check';
+  const held=l.kind==='clash'||l.kind==='check'||l.kind==='protected';
   return `<tr><td data-l="Do it"><input type="checkbox" data-id="${esc(l.id)}" aria-label="Do line ${esc(l.order)}" ${l.ticked?'checked':''} ${held||!canWrite?'disabled':''}></td>
   <td data-l="#">${esc(l.order)}</td>
   <td data-l="Change" class="${held?'held':''}">${esc(KIND[l.kind]||l.kind)}${l.note?`<div class="mute">${esc(l.note)}</div>`:''}</td>
