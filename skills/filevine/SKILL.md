@@ -41,3 +41,4 @@ More on response shapes: `references/data-shapes.md`.
 
 - Building a dashboard from Filevine data: use the `filevine-dashboards` skill.
 - Finding out, and remembering between chats, how a firm has set up Filevine (project types, phases, sections, field types): use the `filevine-firm-model` skill.
+- Cleaning up files, filing emails or standardizing folders: use `filevine-organize-files`, `filevine-file-emails`, `filevine-standardize-folders`.
