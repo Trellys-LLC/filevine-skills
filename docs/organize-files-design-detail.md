@@ -52,6 +52,9 @@ Protection carries down: a file in any subfolder of a protected or archived fold
 ## More rules from the fourth read
 Two rows that would take the same new name in one folder are shown as a clash in the table. Before a put back, the old name is checked against the folder; if it is taken, the row asks and does not add a suffix. A file deleted since is skipped with a line saying so. Putting back a row an approver included needs an approver's yes, as design item 6 says; other rows may be put back by whoever could approve. "Protected" in Filevine's words is a protected folder; the wider class the skill holds back (protected folder, held, produced, Bates or exhibit, cannot be classified) is shown on screen as "needs an approver's yes" or "needs check". The first `approvers` list is named by the person who builds the rules and shown in every table header, so a wrong name is seen; the skill cannot check who the person is (a known limit above).
 
+## More rules from the fifth read
+Old values are written into the saved list row, and the list saved, before each patch is sent, so a chat that ends mid-run still holds what to put back. After each change the row is updated with the name, folder and tags Filevine actually stored. Changes by someone else to the name, folder or tags between the re-read and the patch are one known limit: the patch may overwrite them, and a later put back restores the old values and so removes their change too; the read-back shows the mismatch and the row says "not what I set". A row put back that was "not what I set" waits for its own yes, as a changed-since file does. A row with an approver's include and a changed-since file need both yes.
+
 ## Running twice
 No background job and no loop. A second yes after a failed run re-reads each file first; a file already at its final values changes nothing. Each person's chat runs alone.
 
