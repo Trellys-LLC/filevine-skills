@@ -1,6 +1,6 @@
 ---
 name: filevine-file-emails
-description: Use when a firm wants emails that sit in the wrong place in Filevine (loose in a case's root folder, or in the wrong folder) filed into the right case folder, named and tagged by the firm's rules.
+description: Use when the request is about emails (.eml, .msg) that sit in the wrong place in Filevine (loose in a case's root folder, or in the wrong folder) filed into the right case folder, named and tagged by the firm's rules.
 license: Apache-2.0
 ---
 

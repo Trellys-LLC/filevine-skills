@@ -33,7 +33,7 @@ Contributors can tick lines and write reasons. Only editors and Claude write `ru
 
 | Path | Shape |
 |---|---|
-| `run/info` | `{caseName, projectId, orgId, filesRead, readAt, warning, leftAlone: []}` |
+| `run/info` | `{caseName, projectId, orgId, filesRead, readAt, warning, hold: {answer, answeredBy, at}, leftAlone: []}` |
 | `lines/<id>` | `{order, documentId, kind, oldName, newName, fromFolder, toFolder, tags: [], rule, note, ticked, why}` |
 | `log/<documentId>` | `{order, documentId, before: {name, folder, tags}, after: {name, folder, tags} or null, changedAt}` |
 
