@@ -1,6 +1,6 @@
 # Organize rules template
 
-Artifact `Filevine Organize Rules`, collection `organize`, one document per firm and one per file kind.
+Page `Filevine Organize Rules`, collection `organize`, one document per firm and one per file kind.
 
 | Doc ID | Shape |
 |---|---|
