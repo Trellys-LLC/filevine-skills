@@ -25,3 +25,9 @@ Not adopted: the bold concept's parity check against the engine's planner (the c
 
 - S10: a firm that also has Trellys: the skill runs and says so in the table header. Matt: obvious, yes.
 - Striking single lines from the table: allowed. Matt: "Why would we not do that?"
+
+## Matt's idea (Nov 29, in his words)
+
+"A table is fine, an artifact is better. That way they can skim it ... see the full list. And they can click a box or X or something or make a comment if they don't want it moved and tell you why. And then just like everything else, it should build an artifact just like the models do to understand how things should be named over time. So you kind of get your own map, like as a separate artifact."
+
+Two parts: (1) the approval table is an interactive page, one line per file, a box to skip a line and a comment for why; the person submits and Claude changes only the ticked lines. (2) A separate saved page, the firm's naming map, like `Filevine Models`, that grows over time and is read next time. Part 2 is the rules artifact already in the skill. Part 1 is new and not yet in SKILL.md.
