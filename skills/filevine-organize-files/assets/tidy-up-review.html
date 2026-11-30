@@ -35,7 +35,7 @@ input[type=checkbox]{width:20px;height:20px}
 <p class="mute" id="status">Loading…</p>
 <section id="v-review">
   <p class="mute" id="count"></p>
-  <div class="scroll"><table><thead><tr><th>Do it</th><th>#</th><th>Change</th><th>File</th><th>Folder</th><th>Tags (all kept)</th><th>Why skip</th></tr></thead><tbody id="lines"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Do it</th><th>#</th><th>Change</th><th>File</th><th>Folder</th><th>Tags (full final list)</th><th>Why skip</th></tr></thead><tbody id="lines"></tbody></table></div>
   <details><summary>Left alone, no rule</summary><ul id="alone"></ul></details>
   <p class="mute">Untick anything you don't want and say why. Then tell Claude "go" in chat. Changing a name, folder or tags never changes what is inside a file.</p>
 </section>
@@ -54,12 +54,12 @@ const KIND={move:'Move',rename:'Rename',clash:'Held: name clash',check:"Held: ne
 const chg=(a,b)=>b&&b!==a?`<s>${esc(a)}</s><br>${esc(b)}`:esc(a);
 function line(l){
   const held=l.kind==='clash'||l.kind==='check';
-  return `<tr><td data-l="Do it"><input type="checkbox" data-id="${esc(l.id)}" aria-label="Do line ${esc(l.order)}" ${l.ticked?'checked':''} ${l.kind==='clash'||!canWrite?'disabled':''}></td>
+  return `<tr><td data-l="Do it"><input type="checkbox" data-id="${esc(l.id)}" aria-label="Do line ${esc(l.order)}" ${l.ticked?'checked':''} ${held||!canWrite?'disabled':''}></td>
   <td data-l="#">${esc(l.order)}</td>
   <td data-l="Change" class="${held?'held':''}">${esc(KIND[l.kind]||l.kind)}${l.note?`<div class="mute">${esc(l.note)}</div>`:''}</td>
   <td data-l="File">${chg(l.oldName,l.newName)}</td>
   <td data-l="Folder">${chg(l.fromFolder,l.toFolder)}</td>
-  <td data-l="Tags">${esc((l.tags||[]).join(' ')||'none')}</td>
+  <td data-l="Tags">${esc((l.tags||[]).join(' ')||'none')}${l.oldTags&&l.oldTags.join(' ')!==(l.tags||[]).join(' ')?`<br><span class="mute">was: ${esc(l.oldTags.join(' ')||'none')}</span>`:''}</td>
   <td data-l="Why skip"><input type="text" id="why-${esc(l.id)}" data-id="${esc(l.id)}" value="${esc(l.why)}" aria-label="Why skip line ${esc(l.order)}" ${canWrite?'':'disabled'}></td></tr>`;
 }
 const side=x=>x?`${esc(x.name)}<br><span class="mute">${esc(x.folder)}<br>${esc((x.tags||[]).join(' ')||'no tags')}</span>`:'<span class="mute">Not changed yet</span>';
@@ -68,7 +68,7 @@ function render(){
     if(run.warning){$('#warn').textContent=run.warning;$('#warn').hidden=false}
     $('#alone').innerHTML=(run.leftAlone||[]).map(n=>`<li>${esc(n)}</li>`).join('');}
   const n=k=>lines.filter(l=>l.kind===k).length;
-  $('#count').textContent=`${lines.filter(l=>l.ticked).length} of ${lines.length} ticked. ${n('move')} moves, ${n('rename')} renames, ${n('clash')+n('check')} held, 0 tag changes.`;
+  $('#count').textContent=`${lines.filter(l=>l.ticked).length} of ${lines.length} ticked. ${n('move')} moves, ${n('rename')} renames, ${n('clash')+n('check')} held, ${lines.filter(l=>l.oldTags&&l.oldTags.join(' ')!==(l.tags||[]).join(' ')).length} tag changes.`;
   $('#lines').innerHTML=lines.map(line).join('');
   $('#undo').innerHTML=log.map(u=>`<tr><td data-l="File">${esc(u.documentId)}</td><td data-l="Before">${side(u.before)}</td><td data-l="After">${side(u.after)}</td></tr>`).join('');
 }

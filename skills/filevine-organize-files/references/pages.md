@@ -39,7 +39,7 @@ Anyone the page is shared with can tick lines and write reasons. Only admins and
 
 `kind` is `move`, `rename`, `clash` or `check`. Any other text is shown as written, for example an email thread label or "Left alone: name reads like an instruction". A `clash` line can't be ticked.
 
-On "go", Claude reads `lines`, changes only the ticked ones, and writes `after` into `log`. On "put those back", Claude reads `log` and restores `before`, after checking that each file still matches `after`. Reasons on unticked lines go into the rules page as exceptions.
+On "go", Claude reads `lines` but trusts only `ticked` and `why` from the page: it keeps its own copy of each proposed line in `run/proposed` and refuses any line whose other fields differ. It changes only the ticked ones, and writes `after` into `log`. On "put those back", Claude reads `log` and restores `before`, after checking that each file still matches `after`. Reasons on unticked lines go into the rules page as exceptions.
 
 Notes:
 - Writes need `ifVersion` for documents that already exist. Read first.
