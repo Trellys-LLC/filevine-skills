@@ -20,7 +20,7 @@ It grows. When a person skips a line and says why ("files from Medical do not go
 
 All go through `patch_fv_app_Documents`. Send only the fields you mean to change.
 
-- **Name:** `filename`. Filevine renames a name that already exists in the folder, so read `filename` in the answer. An extension in the new name is not applied over the original.
+- **Name:** `filename`. Filevine renames a name that already exists in the folder, so read `filename` in the answer. Send the new name without the extension; Filevine keeps the original one (tested).
 - **Folder:** `folderId`. Find folders with `get_fv_app_Folders_list`.
 - **Tags:** `hashtags` **replaces all the tags**. Read the file's current tags and send the full final list, never just the new tag.
 
