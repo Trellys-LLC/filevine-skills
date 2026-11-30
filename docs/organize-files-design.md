@@ -21,7 +21,7 @@ Not adopted: the bold concept's parity check against the engine's planner (the c
 7. **Parity with Trellys.** The skill's rename, move and tag rules follow the engine's: plan before write, protected folders respected, no rename to dodge a name already in a folder. What the engine lacks (saved rules artifact, approval table, grouped rows) is reported to the engine's owner, not built here. Open: check what the connector's content call returns for text and PDF files before the skill names from content.
 8. **Folders.** A second skill, `filevine-standardize-folders`, built after filing emails. This skill tells the person to standardize folders first.
 
-## Still Matt's
+## Matt's calls (Nov 29)
 
-- S10: what the skill does for a firm that also has the Trellys product. Default if he does not say: the skill runs and says so in the table header.
-- Striking single lines from the table (S6). Default: allowed, because the person can already say "not that one" in chat.
+- S10: a firm that also has Trellys: the skill runs and says so in the table header. Matt: obvious, yes.
+- Striking single lines from the table: allowed. Matt: "Why would we not do that?"
