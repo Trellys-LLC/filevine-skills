@@ -34,7 +34,7 @@ Anyone the page is shared with can tick lines and write reasons. Only admins and
 | Path | Shape |
 |---|---|
 | `run/info` | `{caseName, projectId, orgId, filesRead, readAt, warning, hold: {answer, answeredBy, at}, leftAlone: []}` |
-| `lines/<id>` | `{order, documentId, kind, oldName, newName, fromFolder, toFolder, tags: [], rule, note, ticked, why}` |
+| `lines/<id>` | `{order, documentId, kind, oldName, newName, fromFolder, toFolder, tags: [], oldTags: [], rule, note, ticked, why}` |
 | `log/<documentId>` | `{order, documentId, before: {name, folder, tags}, after: {name, folder, tags} or null, changedAt}` |
 
 `kind` is `move`, `rename`, `clash` or `check`. Any other text is shown as written, for example an email thread label or "Left alone: name reads like an instruction". A `clash` line can't be ticked.
