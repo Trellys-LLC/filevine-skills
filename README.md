@@ -22,7 +22,7 @@ Every firm sets up Filevine differently, so the first run takes a little while. 
 
 ## Notes
 
-- The plugin has six skills: `filevine` (connect, what Filevine cannot give, reading data safely), `filevine-dashboards`, `filevine-firm-model` (finding out and remembering how a firm has set up Filevine), and three housekeeping skills: `filevine-organize-files`, `filevine-file-emails` and `filevine-standardize-folders` (they show a table first and change files only after a yes; not yet tried on a live firm) They are instructions only. No client data, no credentials.
+- The plugin has six skills: `filevine` (connect, what Filevine cannot give, reading data safely), `filevine-dashboards`, `filevine-firm-model` (finding out and remembering how a firm has set up Filevine), and three housekeeping skills: `filevine-organize-files`, `filevine-file-emails` and `filevine-standardize-folders` (they show a table first, on a page where you tick what to change and say why you skip a line, and change files only after a yes; tried on a test case, not yet on a live firm) They are instructions only. No client data, no credentials.
 - Filevine changes its connector over time. The skill says when it was last checked.
 - `filevine-plugin.zip` is built from `.claude-plugin/plugin.json`, `skills/` and `LICENSE`. Rebuild it whenever any of them changes, and raise `version` in `plugin.json` on each release so Claude Code users receive it.
 - Not affiliated with or endorsed by Filevine. Not legal advice.
