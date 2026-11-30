@@ -12,7 +12,7 @@ The names, folders and tags are the firm's. Never invent a rule or reuse another
 
 ## The firm's naming map
 
-Kept on one shared, editable page titled `Filevine Organize Rules`, with a saved database, the same pattern as the `Filevine Models` page (see `filevine-firm-model`). Find it by title, create it if missing, keep the oldest if two exist, and write only the saved data, never the page's code. Use whatever tool this chat has for saving page data. Shapes: `references/rules-template.md`. Rules and example patterns only: no client names, no file contents.
+Kept on one shared, editable page titled `Filevine Organize Rules`, with a saved database, the same pattern as the `Filevine Models` page (see `filevine-firm-model`). Find it by title, create it if missing, keep the oldest if two exist, and write only the saved data, never the page's code. Publish the page once from `assets/organize-rules.html` and the review page from `assets/tidy-up-review.html`; their data shapes and capabilities are in `references/pages.md`. Never rewrite their code; only write data. Shapes: `references/rules-template.md`. Rules and example patterns only: no client names, no file contents.
 
 It grows. When a person skips a line and says why ("files from Medical do not go to Correspondence"), save it as an Exception on the rule so the next table does not repeat it. Call them Exceptions to the person.
 
