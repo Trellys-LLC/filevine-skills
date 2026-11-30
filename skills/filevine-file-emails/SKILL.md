@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # File emails
 
-Draft, not released. This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes.
+This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes.
 
 An email already saved in Filevine is a file like any other. Filing it is the same job as `filevine-organize-files`: use that skill's rules, table, protected-file limits, clash check and one-file-at-a-time changes. This skill adds only what is special about emails.
 

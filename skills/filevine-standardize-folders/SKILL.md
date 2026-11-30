@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Standardize folders
 
-Draft, not released. This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes. Do this before `filevine-organize-files`: files can only go to folders that are right.
+This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes. Do this before `filevine-organize-files`: files can only go to folders that are right.
 
 The standard folders are the firm's. Never invent a list or reuse another firm's. Keep them in the same artifact as the naming map, `Filevine Organize Rules` (see `filevine-organize-files`), as a `folders_<orgId>` document: `{folders: [{name, parent, appliesWhen}], notes: [{reason, learnedAt}]}`. If there is none, build it with the person from one case they consider tidy.
 

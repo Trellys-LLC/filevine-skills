@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Organize files
 
-Draft, not released. This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes.
+This skill is guidance. You do the work with Filevine's own tools, and only after the person says yes.
 
 The names, folders and tags are the firm's. Never invent a rule or reuse another firm's. If the firm has no rules yet, build them first (see Building the rules).
 
