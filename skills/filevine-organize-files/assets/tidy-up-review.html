@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filevine Tidy-up</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#999);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:28px;margin:0 0 4px}
+.mute{color:var(--mute);font-size:14px}
+nav{display:flex;gap:16px;border-bottom:1px solid var(--line);margin:16px 0 0}
+nav a{padding:8px 0;color:var(--ink);text-decoration:none}
+nav a[aria-current=page]{font-weight:700;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{font-size:13px;color:var(--mute);font-weight:600}
+s{color:var(--mute)}
+input[type=text]{font:inherit;width:100%;min-width:10em;padding:4px 6px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px}
+.held{font-weight:600}
+@media(max-width:640px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Filevine Tidy-up</h1>
+<p class="mute" id="sub">Proposed file changes. Nothing changes until you say go in chat.</p>
+<p class="mute" id="warn" hidden></p>
+<nav aria-label="Views"><a href="#review" id="t-review">Review</a><a href="#undo" id="t-undo">Undo record</a></nav>
+<p class="mute" id="status">Loading…</p>
+<section id="v-review">
+  <p class="mute" id="count"></p>
+  <div class="scroll"><table><thead><tr><th>Do it</th><th>#</th><th>Change</th><th>File</th><th>Folder</th><th>Tags (full final list)</th><th>Why skip</th></tr></thead><tbody id="lines"></tbody></table></div>
+  <details><summary>Left alone, no rule</summary><ul id="alone"></ul></details>
+  <p class="mute">Untick anything you don't want and say why. Then tell Claude "go" in chat. Changing a name, folder or tags never changes what is inside a file.</p>
+</section>
+<section id="v-undo" hidden>
+  <p class="mute">Each file as it was before this tidy-up. "Put those back" in chat restores these values.</p>
+  <div class="scroll"><table><thead><tr><th>File</th><th>Before</th><th>After</th></tr></thead><tbody id="undo"></tbody></table></div>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,run=null,lines=[],log=[],canWrite=true;
+const status=t=>{$('#status').textContent=t;$('#status').hidden=!t};
+const KIND={move:'Move',rename:'Rename',clash:'Held: name clash',check:"Held: needs an approver's yes"};
+const chg=(a,b)=>b&&b!==a?`<s>${esc(a)}</s><br>${esc(b)}`:esc(a);
+function line(l){
+  const held=l.kind==='clash'||l.kind==='check';
+  return `<tr><td data-l="Do it"><input type="checkbox" data-id="${esc(l.id)}" aria-label="Do line ${esc(l.order)}" ${l.ticked?'checked':''} ${held||!canWrite?'disabled':''}></td>
+  <td data-l="#">${esc(l.order)}</td>
+  <td data-l="Change" class="${held?'held':''}">${esc(KIND[l.kind]||l.kind)}${l.note?`<div class="mute">${esc(l.note)}</div>`:''}</td>
+  <td data-l="File">${chg(l.oldName,l.newName)}</td>
+  <td data-l="Folder">${chg(l.fromFolder,l.toFolder)}</td>
+  <td data-l="Tags">${esc((l.tags||[]).join(' ')||'none')}${l.oldTags&&l.oldTags.join(' ')!==(l.tags||[]).join(' ')?`<br><span class="mute">was: ${esc(l.oldTags.join(' ')||'none')}</span>`:''}</td>
+  <td data-l="Why skip"><input type="text" id="why-${esc(l.id)}" data-id="${esc(l.id)}" value="${esc(l.why)}" aria-label="Why skip line ${esc(l.order)}" ${canWrite?'':'disabled'}></td></tr>`;
+}
+const side=x=>x?`${esc(x.name)}<br><span class="mute">${esc(x.folder)}<br>${esc((x.tags||[]).join(' ')||'no tags')}</span>`:'<span class="mute">Not changed yet</span>';
+function render(){
+  if(run){$('#sub').textContent=`${run.caseName}. Read ${run.filesRead} files on ${run.readAt}. Nothing changes until you say go in chat.`;
+    if(run.warning){$('#warn').textContent=run.warning;$('#warn').hidden=false}
+    $('#alone').innerHTML=(run.leftAlone||[]).map(n=>`<li>${esc(n)}</li>`).join('');}
+  const n=k=>lines.filter(l=>l.kind===k).length;
+  $('#count').textContent=`${lines.filter(l=>l.ticked).length} of ${lines.length} ticked. ${n('move')} moves, ${n('rename')} renames, ${n('clash')+n('check')} held, ${lines.filter(l=>l.oldTags&&l.oldTags.join(' ')!==(l.tags||[]).join(' ')).length} tag changes.`;
+  $('#lines').innerHTML=lines.map(line).join('');
+  $('#undo').innerHTML=log.map(u=>`<tr><td data-l="File">${esc(u.documentId)}</td><td data-l="Before">${side(u.before)}</td><td data-l="After">${side(u.after)}</td></tr>`).join('');
+}
+function route(){const v=location.hash==='#undo'?'undo':'review';for(const k of ['review','undo']){$('#v-'+k).hidden=k!==v;k===v?$('#t-'+k).setAttribute('aria-current','page'):$('#t-'+k).removeAttribute('aria-current')}}
+addEventListener('hashchange',route);route();
+async function upd(id,data){try{await db.doc('lines/'+id).update(data)}catch(e){canWrite=false;status('That did not save. You may only have view access.');render()}}
+$('#lines').addEventListener('change',e=>{const t=e.target,id=t.dataset.id;if(!id||!db)return;
+  if(t.type==='checkbox')upd(id,{ticked:t.checked});else{const l=lines.find(x=>x.id===id);if(l&&l.why!==t.value)upd(id,{why:t.value})}});
+(async()=>{
+  const c=window.claude;if(!c){status('Open this page in Claude.');return}
+  db=await c.use('db');if(!db){status('Sign in to Claude to see the review.');return}
+  const u=await c.use('user');if(u&&await u.can('data.write').catch(()=>null)===false)canWrite=false;
+  const t=setTimeout(()=>status("The review can't be reached yet."),10000);
+  db.doc('run/info').onSnapshot(d=>{run=d.exists?d.data():null;render()},()=>{});
+  db.collection('lines').orderBy('order').onSnapshot(s=>{clearTimeout(t);status('');lines=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{clearTimeout(t);status('The review could not load.')});
+  db.collection('log').orderBy('order').onSnapshot(s=>{log=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

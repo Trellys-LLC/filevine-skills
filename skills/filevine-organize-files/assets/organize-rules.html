@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filevine Organize Rules</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#999);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:28px;margin:0 0 4px}
+.mute{color:var(--mute);font-size:14px}
+.rule{border-top:1px solid var(--line);padding:16px 0}
+.rule h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+ul{margin:4px 0;padding-left:20px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+input{font:inherit;padding:6px 8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);flex:1 1 12em}
+button{font:inherit;padding:6px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.editf{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;align-items:center}
+@media(max-width:600px){dl,.editf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Filevine Organize Rules</h1>
+<p class="mute" id="sub">How this firm names, files and tags documents. Claude reads this before every tidy-up.</p>
+<p class="mute" id="status">Loading…</p>
+<div id="rules"></div>
+<h2 style="font-size:18px;border-top:1px solid var(--line);padding-top:16px">Not settled yet</h2>
+<ul id="gaps"></ul>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,rules=[],firm=null,gaps=[],canEdit=false,editing=null;
+const status=t=>{$('#status').textContent=t;$('#status').hidden=!t};
+function row(r){
+  const ex=r.notes||[];
+  const edit=editing===r.id?`<form class="editf" data-id="${esc(r.id)}">
+    <label for="e-pat">Name</label><input id="e-pat" value="${esc((r.pattern||[]).join(' '))}">
+    <label for="e-when">How to tell</label><input id="e-when" value="${esc(r.appliesWhen)}">
+    <label for="e-folder">Folder</label><input id="e-folder" value="${esc(r.folder)}">
+    <label for="e-tags">Tags</label><input id="e-tags" value="${esc((r.tags||[]).join(' '))}" placeholder="Empty keeps existing tags">
+    <span></span><span><button type="button" class="cancel">Cancel</button> <button>Save</button></span></form>`:'';
+  return `<div class="rule"><h2>${esc(r.label)}${canEdit&&!edit?`<button class="ed" data-id="${esc(r.id)}">Edit</button>`:''}</h2>
+  <dl><dt>Name</dt><dd>${esc((r.pattern||[]).join(' '))}</dd>
+  <dt>Example</dt><dd>${esc(r.example)}</dd>
+  <dt>How to tell</dt><dd>${esc(r.appliesWhen)}</dd>
+  <dt>Folder</dt><dd>${esc(r.folder||'Leave where it is')}</dd>
+  <dt>Tags</dt><dd>${esc((r.tags||[]).join(' ')||'Keep existing tags')}</dd>
+  <dt>Exceptions</dt><dd>${ex.length?'<ul>'+ex.map(n=>`<li>${esc(n.reason)} <span class="mute">${esc(n.learnedAt||'')}</span></li>`).join('')+'</ul>':'<span class="mute">None yet</span>'}
+  ${canEdit?`<form class="addnote" data-id="${esc(r.id)}"><input id="n-${esc(r.id)}" aria-label="New exception" placeholder="Add an exception"><button>Add</button></form>`:''}</dd></dl>${edit}</div>`;
+}
+function render(){
+  if(firm)$('#sub').textContent=`${firm.firm} (org ${firm.orgId}). Approver: ${(firm.approvers||[]).join(', ')||'not set'}. Dates: ${firm.dateFormat}. Claude reads this before every tidy-up. Exceptions are reasons people gave for unticking a suggestion, so it isn't suggested again.`;
+  $('#rules').innerHTML=rules.map(row).join('')||'<p class="mute">No rules yet.</p>';
+  $('#gaps').innerHTML=gaps.map(g=>`<li>${esc(g)}</li>`).join('')||'<li class="mute">None</li>';
+}
+async function save(fn){try{await fn()}catch(e){status('That change did not save.')}}
+$('#rules').addEventListener('click',e=>{const b=e.target.closest('.ed');if(b){editing=b.dataset.id;render()}if(e.target.closest('.cancel')){editing=null;render()}});
+$('#rules').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,id=f.dataset.id,r=rules.find(x=>x.id===id);if(!r||!db)return;
+  if(f.classList.contains('addnote')){const i=f.querySelector('input'),t=i.value.trim();if(!t)return;
+    save(()=>db.doc('rules/'+id).update({notes:[...(r.notes||[]),{reason:t,learnedAt:new Date().toISOString().slice(0,10)}]}));i.value='';return}
+  const g=s=>f.querySelector(s).value.trim();editing=null;
+  save(()=>db.doc('rules/'+id).update({pattern:g('#e-pat').split(/\s+/).filter(Boolean),appliesWhen:g('#e-when'),folder:g('#e-folder'),tags:g('#e-tags').split(/\s+/).filter(Boolean)}));
+});
+(async()=>{
+  const c=window.claude;if(!c){status('Open this page in Claude.');return}
+  db=await c.use('db');const u=await c.use('user');canEdit=!!(u&&await u.canEdit().catch(()=>false));
+  if(!db){status('Sign in to Claude to see the rules.');return}
+  const t=setTimeout(()=>status("The rules can't be reached yet."),10000);
+  db.collection('rules').orderBy('order').onSnapshot(s=>{clearTimeout(t);status('');rules=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{clearTimeout(t);status('The rules could not load.')});
+  db.doc('settings/firm').onSnapshot(d=>{firm=d.exists?d.data():null;render()},()=>{});
+  db.doc('gaps/list').onSnapshot(d=>{gaps=d.exists?(d.data().items||[]):[];render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
