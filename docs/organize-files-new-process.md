@@ -9,7 +9,7 @@ Draft for Matt to confirm. The skill is `filevine-organize-files`. In one senten
 3. **Claude shows one table**: rows grouped as renames, moves and tag changes, each group with its count; every file shows its final name, folder and full tag list, and the rule that applied. Files with no rule are listed as "no rule" with the reason. Protected, produced or Bates-numbered files are marked in the table.
 4. **The person says yes, strikes lines, or says no.** Nothing changes before a yes. A protected or produced file needs a separate yes from an approver (the firm's named attorney or office manager).
 5. **Claude makes the approved changes,** up to the firm's batch size of files per table (25 unless the firm changes it), one at a time, checking each one. A change that fails is reported, not retried blindly.
-6. **Claude keeps an undo list** (old name, old folder, old tags, per file) the person can find again, then tells the person what changed and what was skipped.
+6. **Claude saves the table as the undo list when it is approved, and updates it as it goes** (old name, old folder, old tags, per file) the person can find again, then tells the person what changed and what was skipped.
 7. **To undo,** the person asks; Claude puts back the old name, folder and full tag list from the undo list.
 
 ## Detailed scenarios
@@ -20,12 +20,12 @@ Draft for Matt to confirm. The skill is `filevine-organize-files`. In one senten
 - **S4, protected file.** A file sits in a protected folder. The table marks it "needs an approver's yes" and leaves it unchanged unless an approver says yes in the chat; then the table shows "included by <name>". (Steps 3, 4)
 - **S5, no rule.** A file matches no rule. It is listed as "no rule" with the reason, and Claude does not guess. (Step 3)
 - **S6, strike a line.** The paralegal strikes one row and approves the rest. Only the rest changes. (Step 4)
-- **S7, name collision.** Filevine changes a name that already exists in the folder. Claude reports the name Filevine actually used, and the undo list holds the old name. (Steps 5, 6)
+- **S7, name collision.** The new name is already in the folder, or two rows in one table would take the same name. The table shows the clash and asks; Claude adds no suffix. If Filevine still changes a name, Claude reports the name it actually used, and the undo list holds the old name. (Steps 5, 6)
 - **S8, undo.** The next day the paralegal says the move was wrong. Claude reads the undo list and puts the file back with its old name, folder and all of its old tags. (Step 7)
 - **S9, nowhere to keep the list.** The person cannot save the undo list anywhere. Claude gives it as text and says it will be lost with the chat unless they save it. (Step 6)
 - **S10, Trellys firm (question, see list below).** The firm also has the Trellys product, which already reads and names files. What the skill does then is Matt's to say. (Step 2)
 - **S11, cannot read the case.** The person asks for a case they have no access to. Claude says it cannot read it and changes nothing. (Step 2, refusal)
-- **S12, a change fails.** One of five renames is refused by Filevine. Claude reports which file and why, does not try again blindly, and the undo list holds only the four that changed. (Step 5, refusal)
+- **S12, a change fails.** One of five renames is refused by Filevine. Claude reports which file and why, does not try again blindly, and the undo list marks four done and one failed, and only the four are put back. (Step 5, refusal)
 - **S13, no to the table.** The person says no to the whole table. Nothing changes, and Claude says so. (Step 4, refusal)
 - **S14, undo after a later change.** Someone renamed a file again after Claude did. On undo Claude shows the file's current name against the saved one and asks before putting the old name back. (Step 7, refusal)
 

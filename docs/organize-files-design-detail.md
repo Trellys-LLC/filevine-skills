@@ -49,6 +49,9 @@ Filevine gives only protected and archived folders. Before every table the skill
 ## More rules from the third read
 Protection carries down: a file in any subfolder of a protected or archived folder is protected. Before renaming, the skill reads the target folder's file names; if the new name is already there it shows a clash in the table and asks, and never adds a suffix itself (design item 7). A struck row becomes "skipped by <name>" in the saved table and does not count toward the batch. Rows marked no rule do not count toward the batch either. After a put back, each file is read back like any change. On screen the skill says "saved list" and "tags", never artifact, batch, hashtags or differs (a differing row reads "not what I set"). Put back and undo mean one thing: put back.
 
+## More rules from the fourth read
+Two rows that would take the same new name in one folder are shown as a clash in the table. Before a put back, the old name is checked against the folder; if it is taken, the row asks and does not add a suffix. A file deleted since is skipped with a line saying so. Putting back a row an approver included needs an approver's yes, as design item 6 says; other rows may be put back by whoever could approve. "Protected" in Filevine's words is a protected folder; the wider class the skill holds back (protected folder, held, produced, Bates or exhibit, cannot be classified) is shown on screen as "needs an approver's yes" or "needs check". The first `approvers` list is named by the person who builds the rules and shown in every table header, so a wrong name is seen; the skill cannot check who the person is (a known limit above).
+
 ## Running twice
 No background job and no loop. A second yes after a failed run re-reads each file first; a file already at its final values changes nothing. Each person's chat runs alone.
 
