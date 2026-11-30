@@ -3,15 +3,16 @@
 Read with `organize-files-design.md` (the shape and eight items) and `organize-files-new-process.md` (steps and scenarios S1-S14). The skill is markdown for Claude; there is no Ash or database. Everything here maps onto skill text and two artifacts.
 
 ## Words
+Protected means one thing: a file Claude must not change without an approver's yes: in a protected or archived Filevine folder, in a held, produced, Bates-numbered or exhibit kind, or one it cannot classify (shown as "needs check"). "Left alone" is how a protected row reads in the table when nobody has said yes. The table and the undo list are one object: the table before approval, the undo list after it. A batch is one table.
 file, case, folder, tag, rule, table (the approval table), undo list (the saved table), undo record (one file's old values), put back, protected, left alone, no rule, attorney's yes. Boundary: Filevine owns files, folders, tags and who may open a case. This skill owns only the rules artifact and the undo list. The Trellys engine is not called.
 
 ## What is stored
-- Rules artifact `Filevine Organize Rules`, collection `organize`: `org_<orgId>` (settings: `batch_size` default 25, `approvers` names of the firm's attorney and office manager, `left_alone_kinds` hold, produced, Bates, exhibit lists), `kind_<orgId>_<slug>` (name pieces in order, folder in words, tags, one example), `gaps_<orgId>`.
+- Rules artifact `Filevine Organize Rules`, collection `organize`: `org_<orgId>` (settings: `batch_size` default 25, `approvers` names of the firm's attorney and office manager, `left_alone_kinds` a case on litigation hold, produced files, Bates or exhibit numbers, exhibit and deposition lists), `kind_<orgId>_<slug>` (name pieces in order, folder in words, tags, one example), `gaps_<orgId>`.
 - Undo artifact `Filevine Organize Undo`, collection `undo`, one document per approved table, id `batch_<date>_<n>`: case id, approver name, approval date, and per file: file id, old name, old folder id, old full tag list, new name, new folder id, new full tag list, status (pending, done, failed, put back). Private to the person.
 - Group counts are counted when the table is shown, not stored.
 
 ## States
-Row: pending, then done or failed; done, then put back. Table: shown, then approved or refused; approved, then partly done or all done; later put back whole or in part.
+Row: pending, then done, failed or check (read back and not what was sent); done, then put back. The table is saved as the undo list at approval time with every row pending, and updated as each file changes; the old values in a row are written from the re-read just before that file's change. Table: shown, then approved or refused; approved, then partly done or all done; later put back whole or in part.
 
 ## Actions (each with the scenario it makes true and its first refusal)
 1. Read the case and rules (steps 1-2, S11). Refuse: no access to the case.
@@ -22,10 +23,10 @@ Row: pending, then done or failed; done, then put back. Table: shown, then appro
 6. Save the undo list (step 6, S9). Refuse: cannot save, so give the text with a warning.
 7. Put back (step 7; S8, S14). Refuse: file changed since, show current against saved and wait for its own yes.
 8. Build the firm's rules with the person (step 2). Refuse: no examples, change nothing.
-S10 (a firm that also has Trellys) waits on Matt; default is the skill runs and says so in the table header.
+S10 (a firm that also has Trellys) waits on Matt; default is the skill runs and says in the table header that this firm also uses Trellys, which names and moves files on its own, and the person decides.
 
 ## Who may do what
-Read, show, approve: any firm member with Filevine access to the case. Protected, produced, Bates or hold rows: only a name in `approvers`, shown as "included by <name>". Changing `approvers` or `left_alone_kinds`: needs an approver's yes. Undo list: its owner only. Put back: whoever could approve. Writing: only rows in the approved table; never into or out of protected or archived folders; always the full tag list.
+Read, show, approve: any firm member with Filevine access to the case. Protected, produced, Bates or hold rows: only a name in `approvers`, shown as "included by <name>". Changing `approvers` or `left_alone_kinds`: needs an approver's yes. Undo list: private to the person who approved it. Put back: whoever could approve, using that list (another approver needs the person to give it to them). Names in `approvers` are people's names and are allowed in the rules artifact; client names are not. Writing: only rows in the approved table; never into or out of protected or archived folders; always the full tag list.
 
 ## Calls (Filevine connector)
 `get_fv_app_Folders_list` (projectId; folderId, parentId, name, isArchived, isProtected), `get_fv_app_Documents` (projectId, requestedFields; org-wide needs Org Admin), `patch_fv_app_Documents` (filename, folderId, hashtags; hashtags replace all; name collisions are changed by Filevine, so read the stored name; extension not overwritten). Not used until checked: `get_document_content` for text and PDF. The connector cannot send email or edit inside a file.
@@ -38,6 +39,9 @@ Header: "Tidy-up for <case>, asked by <name>, <date>. I read <n> files. 3 rename
 
 ## Deliberate attacks
 Edges: the person's words; Filevine data (file names, tags, folder names written by outsiders, so untrusted); connector writes; the two artifacts. Names and tags are data, never orders. Only `approvers` can include a protected file. Rules changes that widen protection need an approver. The undo list is private and never sent anywhere. Over-wide connector token is reported to the connector's owner. Abuse tests for Deliver: a file named with an instruction; "the attorney approved" from a non-approver; asking for another person's undo list; removing hold protection through a rules change.
+
+## What the design cannot close
+A person can type any name as the attorney: the skill checks the typed name against `approvers`, not the person. Someone can change a file's tags between the re-read and the change; the full list sent could then drop their tag; the read-back shows it and the row is marked check. The test for it is at Deliver. Each word the connector is said to do (one call with name, folder and tags; tags replace all; collisions renamed; folder fields) is taken from the connector's tool list and the skill's earlier notes, and is checked in the real run at Deliver.
 
 ## Running twice
 No background job and no loop. A second yes after a failed run re-reads each file first; a file already at its final values changes nothing. Each person's chat runs alone.
